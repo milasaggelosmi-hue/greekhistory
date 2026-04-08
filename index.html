@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ιστορικά Ταξίδια - Πανελλήνιο Κουίζ</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+
+    <main class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <header>
+                <h1 class="logo-title">Ιστορικά <span class="accent">Ταξίδια</span></h1>
+                <p class="subtitle">Επίλεξε την τάξη σου και διεκδίκησε τη θέση σου στο Leaderboard!</p>
+            </header>
+
+            <div style="text-align:center; margin-bottom: 2rem;">
+                <button id="btn-singleplayer" class="glass-btn primary" style="margin-right: 1rem;">Ατομικό Παιχνίδι</button>
+                <button id="btn-multiplayer" class="glass-btn secondary" style="background: var(--wrong-color); border-color: var(--wrong-red);">🔴 Live Multiplayer</button>
+            </div>
+            
+            <div id="singleplayer-wrapper" class="class-selection-grid">
+                <!-- Δημοτικό -->
+                <button class="class-card dimotiko" data-class="Grade_3_Primary">
+                    <h3>Γ' Δημοτικού</h3><span>Μυθολογία</span>
+                </button>
+                <button class="class-card dimotiko" data-class="Grade_4_Primary">
+                    <h3>Δ' Δημοτικού</h3><span>Αρχαία Χρόνια</span>
+                </button>
+                <button class="class-card dimotiko" data-class="Grade_5_Primary">
+                    <h3>Ε' Δημοτικού</h3><span>Βυζάντιο</span>
+                </button>
+                <button class="class-card dimotiko" data-class="Grade_6_Primary">
+                    <h3>ΣΤ' Δημοτικού</h3><span>Νεότερη Ελλάδα</span>
+                </button>
+                
+                <!-- Γυμνάσιο -->
+                <button class="class-card gymnasio" data-class="Grade_1_Middle">
+                    <h3>Α' Γυμνασίου</h3><span>Αρχαία Ιστορία</span>
+                </button>
+                <button class="class-card gymnasio" data-class="Grade_2_Middle">
+                    <h3>Β' Γυμνασίου</h3><span>Μεσαιωνική & Νεότερη</span>
+                </button>
+                <button class="class-card gymnasio" data-class="Grade_3_Middle">
+                    <h3>Γ' Γυμνασίου</h3><span>Νεότερη & Σύγχρονη</span>
+                </button>
+
+                <!-- Λύκειο -->
+                <button class="class-card lykeio" data-class="Grade_1_High">
+                    <h3>Α' Λυκείου</h3><span>Αρχαίος Κόσμος</span>
+                </button>
+                <button class="class-card lykeio" data-class="Grade_2_High">
+                    <h3>Β' Λυκείου</h3><span>Μεσαιωνικός Κόσμος</span>
+                </button>
+                <button class="class-card lykeio special" data-class="Grade_3_High_General">
+                    <h3>Γ' Λυκείου - Γεν.</h3><span>Σύγχρονος Κόσμος</span>
+                </button>
+                <button class="class-card lykeio special" data-class="Grade_3_High_Direction">
+                    <h3>Γ' Λυκείου - Προσ.</h3><span>Θέματα Νεοελ.</span>
+                </button>
+                <button class="class-card special" data-class="all_together" style="grid-column: 1 / -1; background: rgba(255,215,0,0.1); border-color: #ffd700;">
+                    <h3>🌍 Όλες οι Τάξεις Μαζί</h3><span>Τυχαίες ερωτήσεις από κάθε εποχή</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Multiplayer Login Screen -->
+        <section id="multiplayer-login-screen" class="screen hidden">
+            <header>
+                <h1 class="logo-title">Live <span class="accent">Multiplayer</span></h1>
+                <p class="subtitle">Συνδεθείτε στο δωμάτιο του καθηγητή σας!</p>
+            </header>
+            <div class="glass-panel text-center" style="max-width: 400px; margin: 0 auto;">
+                <h2 style="color:var(--border-gold); margin-bottom: 20px;">Join Game</h2>
+                <input type="text" id="live-player-name" placeholder="Το όνομά σου..." style="width: 100%; padding: 15px; font-size: 1.2rem; border-radius: 8px; border:2px solid var(--border-gold); margin-bottom: 20px;">
+                <button id="btn-join-live" class="glass-btn primary" style="font-size: 1.2rem; padding: 15px 30px;">Σύνδεση</button>
+                <p id="live-status-msg" style="margin-top:20px; color:var(--text-color);"></p>
+            </div>
+        </section>
+
+        <!-- Difficulty Screen -->
+        <section id="difficulty-screen" class="screen hidden">
+            <header>
+                <h1 class="logo-title">Επίπεδο <span class="accent">Δυσκολίας</span></h1>
+                <p class="subtitle" id="diff-class-name">Επιλεγμένη Τάξη</p>
+                <p>Διάλεξε πόσο χρόνο θα έχεις στη διάθεσή σου για κάθε ερώτηση!</p>
+            </header>
+            
+            <div class="difficulty-grid">
+                <button class="diff-btn easy" data-diff="easy" data-time="60">
+                    <h3>Εύκολο</h3>
+                    <span>60 Δευτερόλεπτα</span>
+                </button>
+                <button class="diff-btn medium" data-diff="medium" data-time="30">
+                    <h3>Μεσαίο</h3>
+                    <span>30 Δευτερόλεπτα</span>
+                </button>
+                <button class="diff-btn hard" data-diff="hard" data-time="15">
+                    <h3>Δύσκολο</h3>
+                    <span>15 Δευτερόλεπτα</span>
+                </button>
+            </div>
+            <div class="text-center mt-2">
+                <button id="back-to-classes" class="glass-btn secondary" style="font-size:1rem; padding: 0.8rem 1.5rem;">Πίσω στις Τάξεις</button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <div class="jokers-container" style="display:flex; gap:10px; margin-bottom: 10px;">
+                    <button id="joker-50" class="joker-btn glass-btn" style="padding: 5px 15px; font-size: 1rem; background: rgba(255,215,0,0.2); border-color:#ffd700;">50 : 50</button>
+                    <button id="joker-audience" class="joker-btn glass-btn" style="padding: 5px 15px; font-size: 1rem; background: rgba(255,215,0,0.2); border-color:#ffd700;">👤 Κοινό</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; width:100%;">
+                    <div class="progress-container">
+                        <span id="current-question">1</span> / <span id="total-questions">15</span>
+                        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                    </div>
+                    <div class="timer-container" id="timer-box">
+                        <span class="timer-icon">⏳</span>
+                        <span id="timer">50</span>s
+                    </div>
+                </div>
+            </div>
+
+            <div class="millionaire-question">
+                <h2 id="question-text">Ποιος θεός ήταν ο προστάτης της θάλασσας;</h2>
+            </div>
+
+            <div class="options-grid" id="optionsGrid">
+                <!-- Options injected via JS -->
+            </div>
+            
+            <div id="feedback-message" class="feedback-message hidden">
+                <h3>Η σωστή απάντηση ήταν: <span id="correct-answer-text"></span></h3>
+            </div>
+            
+            <button id="next-btn" class="glass-btn primary hidden">Επόμενη Ερώτηση</button>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="result-screen" class="screen hidden">
+            <div class="glass-panel text-center">
+                <h2 class="result-title">Ολοκληρώθηκε!</h2>
+                <div class="score-display">
+                    Σκορ: <span id="final-score" class="accent">0</span> / 15
+                </div>
+                <div class="points-display">
+                    Πόντοι: <span id="final-points">0</span>
+                </div>
+
+                <div class="save-score-section">
+                    <h3>Αποθήκευσε το Σκορ σου</h3>
+                    <input type="text" id="player-name" placeholder="Το όνομα ή ψευδώνυμό σου..." maxlength="15">
+                    <button id="save-score-btn" class="glass-btn primary">Υποβολή Σκορ</button>
+                </div>
+                <p id="save-msg" class="hidden">Το σκορ αποθηκεύτηκε!</p>
+
+                <div class="leaderboard-section">
+                    <h3>🏆 Live Leaderboard (<span id="lb-class-name"></span>)</h3>
+                    <ul id="leaderboard-list">
+                        <!-- LI Injected from Firebase -->
+                    </ul>
+                </div>
+
+                <button id="restart-btn" class="glass-btn secondary mt-2">Επιστροφή στην Αρχική</button>
+            </div>
+        </section>
+        <!-- Audience Modal -->
+        <div id="audience-modal" class="screen hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; align-items:center; justify-content:center; background:rgba(0,0,0,0.8); z-index:999; flex-direction:column;">
+            <div class="glass-panel" style="width: 80%; max-width:400px; text-align:center;">
+                <h2 style="color:var(--border-gold); margin-bottom: 20px;">Η Άποψη του Κοινού</h2>
+                
+                <div id="audience-bars" style="display:flex; justify-content:space-around; align-items:flex-end; height: 150px; margin-bottom: 20px; border-bottom: 2px solid white; padding-bottom: 10px;">
+                    <!-- Injected bars via JS -->
+                </div>
+                
+                <button id="close-audience-btn" class="glass-btn primary">Εντάξει</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK Compat -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="questions.js"></script>
+    <script src="sounds.js"></script>
+    <script src="live.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
